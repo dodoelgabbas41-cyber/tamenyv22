@@ -112,12 +112,17 @@ server.on('error', (err) => console.error('❌ Server error:', err));
 process.on('SIGTERM', () => server.close(() => process.exit(0)));
 process.on('SIGINT', () => server.close(() => process.exit(0)));
 // For Vercel serverless
+// Export for Vercel (serverless)
 module.exports = app;
 
-// For local development
+// Local development server
 if (require.main === module) {
   const PORT = process.env.PORT || 3000;
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`✅ Tameny backend running on port ${PORT}`);
+    console.log(`📡 Health: http://localhost:${PORT}/health`);
+    console.log(`💬 Chat: POST http://localhost:${PORT}/chat`);
+    console.log(`🌐 HTML: http://localhost:${PORT}/tamenny.html`);
+  });
   });
 }
