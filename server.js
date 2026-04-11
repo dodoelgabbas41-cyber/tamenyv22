@@ -111,3 +111,4 @@ server.on('error', (err) => console.error('❌ Server error:', err));
 
 process.on('SIGTERM', () => server.close(() => process.exit(0)));
 process.on('SIGINT', () => server.close(() => process.exit(0)));
+module.exports = app;
