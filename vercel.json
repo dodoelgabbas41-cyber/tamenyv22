@@ -1,9 +1,11 @@
 {
-  "functions": {
-    "server.js": {
-      "includeFiles": "tamenny.html"
+  "version": 2,
+  "builds": [
+    {
+      "src": "server.js",
+      "use": "@vercel/node"
     }
-  },
+  ],
   "routes": [
     {
       "src": "/tamenny.html",
